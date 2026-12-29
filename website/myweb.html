@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your Name</title>
+<!-- EDIT: replace "Your Name", the bracketed text, and the contact links.
+     Put these next to this file: me.jpg, photo2.jpg, photo3.jpg, resume.pdf, project1.jpg, project2.jpg, project3.jpg -->
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Source+Serif+4:opsz,wght@8..60,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#1f2630;--soft:#4d5663;--line:#ccc;--block:#eee;--blue:#555;--accent:#333}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:1.1rem/1.65 "Source Serif 4",Georgia,serif}
+.wrap{max-width:62rem;margin:auto;padding:0 1.5rem}
+h1,h2,h3,nav,.btn{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.15}
+h1{font-size:clamp(2.6rem,8vw,5rem);letter-spacing:-.02em;margin-bottom:1.5rem}
+h2{font-size:1.8rem;margin-bottom:.75rem}
+h3{font-size:1.25rem;margin:.75rem 0 .25rem}
+a{color:var(--accent);text-underline-offset:.2em}
+a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+p{max-width:65ch;margin-bottom:1rem}
+header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;padding-block:1.25rem}
+nav{display:flex;gap:1.5rem}
+nav a,.name{color:var(--ink);text-decoration:none;font-weight:700}
+nav a[aria-current]{color:var(--accent);text-decoration:underline}
+main{min-height:70vh;padding-block:3rem 4rem}
+.page{display:none}.page.active{display:block}
+.teaser{display:grid;grid-template-columns:1fr 1.4fr;gap:2rem;padding:2.5rem 0;border-top:1px solid var(--line)}
+img,.ph{width:100%;display:block;background:var(--block);object-fit:cover}
+.portrait{aspect-ratio:4/5}
+.split{display:grid;grid-template-columns:minmax(0,18rem) 1fr;gap:3rem;align-items:start}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(16rem,1fr));gap:2rem}
+.grid a{color:var(--ink);text-decoration:none}
+.grid a:hover h3{color:var(--accent);text-decoration:underline}
+.thumb{aspect-ratio:4/3}
+.hero-img{aspect-ratio:16/8;margin-bottom:2rem}
+.btn{display:inline-block;background:var(--ink);color:var(--bg);padding:.8rem 1.25rem;text-decoration:none;font-weight:700;margin-bottom:1.5rem}
+object{width:100%;height:80vh;border:1px solid var(--line)}
+@media (max-width:40rem){.teaser,.split{grid-template-columns:1fr}.portrait{max-width:18rem}}
+h1,h2,h2 a{color:var(--blue)}
+.btn{background:var(--accent)}
+.teaser{border-top:2px solid var(--line)}
+a:focus-visible{outline-color:var(--blue)}
+footer{padding:1rem 0 1.5rem;font:.8rem/1.6 "Bricolage Grotesque",system-ui,sans-serif;color:#6b7078}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.25rem 1.5rem}
+footer .links{display:flex;flex-wrap:wrap;gap:1.25rem}
+footer a{color:inherit;text-decoration:none}
+footer a:hover{color:var(--ink);text-decoration:underline}
+footer a:focus-visible{outline:1px solid currentColor}
+/* Greyscale at rest, color on hover or keyboard focus */
+.teaser:hover,.teaser:focus-within,nav a:hover,nav a:focus-visible,.btn:hover,.btn:focus-visible,p a:hover{--blue:#52718e;--accent:#7a3345;--line:#52718e}
+nav a:hover,nav a:focus-visible{color:var(--blue)}
+img,object{filter:grayscale(1);transition:filter .3s}
+img:hover,a:focus-visible img,.grid a:hover img,object:hover{filter:none}
+@media (prefers-reduced-motion:reduce){img,object{transition:none}}
+/* Touch devices have no hover, so show color all the time */
+@media (hover:none){:root,.teaser:hover{--blue:#52718e;--accent:#7a3345;--line:#b9c8d6}img,object{filter:none}}
+.photos{margin-top:3rem}
+.name:hover,.name:focus-visible{color:#52718e}
+/* Computers: color on hover */
+@media (hover:hover){
+.grid a:hover,.grid a:focus-visible{--accent:#7a3345;--blue:#52718e}
+.grid a:hover h3,.grid a:focus-visible h3{color:var(--accent)}
+.grid a:hover p,.grid a:focus-visible p{color:var(--blue)}
+footer a:hover,footer a:focus-visible{color:#52718e}
+}
+/* Phones and tablets: always in color */
+@media (hover:none){
+.name,nav a,footer a{color:#52718e}
+nav a[aria-current],.grid a h3{color:#7a3345}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="name" href="#home">Your Name</a>
+  <nav><a href="#projects">Projects</a><a href="#resume">Resume</a></nav>
+</div></header>
+
+<main class="wrap">
+  <section class="page" id="home">
+    <h1>Hi, I’m Your Name.</h1>
+    <div class="split">
+      <img class="portrait" src="me.jpg" alt="Portrait of Your Name">
+      <div>
+        <p>[Paragraph 1: who you are and what you do.]</p>
+        <p>[Paragraph 2: your background and how you got here.]</p>
+        <p>[Paragraph 3: interests and what you want to do next.]</p>
+      </div>
+    </div>
+    <div class="grid photos">
+      <img class="thumb" src="photo2.jpg" alt="[Describe this photo]">
+      <img class="thumb" src="photo3.jpg" alt="[Describe this photo]">
+    </div>
+  </section>
+
+  <section class="page" id="projects">
+    <h1>Projects</h1>
+    <div class="grid" id="project-list"></div>
+  </section>
+
+  <section class="page" id="project">
+    <p><a href="#projects">Back to all projects</a></p>
+    <div id="project-detail"></div>
+  </section>
+
+  <section class="page" id="resume">
+    <h1>Resume</h1>
+    <a class="btn" href="resume.pdf" download>Download resume (PDF)</a>
+    <object data="resume.pdf" type="application/pdf" aria-label="Resume">
+      <p>Your browser can’t show the PDF here. <a href="resume.pdf">Open the resume</a>.</p>
+    </object>
+  </section>
+</main>
+
+<footer><div class="wrap">
+  <span>&copy; <span id="year">2026</span> Your Name</span>
+  <span class="links">
+    <a href="mailto:you@example.com">Email</a>
+    <a href="https://www.linkedin.com/in/your-handle" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="https://github.com/your-handle" target="_blank" rel="noopener">GitHub</a>
+  </span>
+</div></footer>
+
+<script>
+document.getElementById("year").textContent = new Date().getFullYear();
+// EDIT YOUR PROJECTS HERE. Copy a block to add another. Each id must be unique.
+const projects = [
+  { id:"one", title:"Project one", image:"project1.jpg",
+    short:"[One sentence on what it is.]",
+    body:["[The problem you set out to solve.]","[What you did and the tools you used.]","[The result and what you learned.]"] },
+  { id:"two", title:"Project two", image:"project2.jpg",
+    short:"[One sentence on what it is.]",
+    body:["[The problem.]","[Your approach.]","[The result.]"] },
+  { id:"three", title:"Project three", image:"project3.jpg",
+    short:"[One sentence on what it is.]",
+    body:["[The problem.]","[Your approach.]","[The result.]"] }
+];
+
+const card = p => `<a href="#project-${p.id}"><img class="thumb" src="${p.image}" alt=""><h3>${p.title}</h3><p>${p.short}</p></a>`;
+document.getElementById("project-list").innerHTML = projects.map(card).join("");
+
+function show(){
+  const hash = location.hash.slice(1) || "home";
+  const p = projects.find(x => "project-" + x.id === hash);
+  let page = p ? "project" : hash;
+  if (!["home","projects","resume","project"].includes(page) || (page === "project" && !p)) page = "home";
+  if (p) document.getElementById("project-detail").innerHTML =
+    `<h1>${p.title}</h1><img class="hero-img" src="${p.image}" alt="${p.title}">` + p.body.map(t => `<p>${t}</p>`).join("");
+  document.querySelectorAll(".page").forEach(s => s.classList.toggle("active", s.id === page));
+  document.querySelectorAll("nav a").forEach(a => {
+    const on = a.hash === "#" + (p ? "projects" : page);
+    on ? a.setAttribute("aria-current","page") : a.removeAttribute("aria-current");
+  });
+  scrollTo(0,0);
+}
+addEventListener("hashchange", show);
+show();
+</script>
+</body>
+</html>
