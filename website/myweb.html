@@ -7,7 +7,6 @@
 <!-- 
      Put these next to this file: me.jpg, photo2.jpg, photo3.jpg, resume.pdf, project1.jpg, project2.jpg, project3.jpg -->
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Source+Serif+4:opsz,wght@8..60,400&display=swap" rel="stylesheet">
-#project-detail p { max-width: 120ch; }
 <style>
 :root{color-scheme:light;--bg:#fff;--ink:#1f2630;--soft:#4d5663;--line:#ccc;--block:#eee;--blue:#555;--accent:#333}
 *{box-sizing:border-box;margin:0}
@@ -86,6 +85,9 @@ img.portrait,img.hero-img{filter:none}
 .credit{font-size:.8rem}
 /* Titles on individual project pages are always blue */
 #project-detail h1{color:#52718e}
+/* Text width on project pages */
+#project-detail p{max-width:120ch}
+#project-detail{display:flow-root}
 </style>
 </head>
 <body>
@@ -190,7 +192,7 @@ const projects = [
           `On a personal level, this project increased my confidence in working with ArcGIS products and navigating NYPD administrative datasets. 
           It also strengthened my interest in using spatial and quantitative analysis to investigate questions of policing, public policy, and 
           inequality.`,
-          `<a class="btn" href="https://storymaps.arcgis.com/stories/c0bf82a7e8094c2698e63d0538d44d4d" target="_blank" rel="noopener">View the final product</a>`]},
+          `<a class="btn" href="https://storymaps.arcgis.com/stories/c0bf82a7e8094c2698e63d0538d44d4d" target="_blank" rel="noopener">View the final product</a> <a class="btn" href="project-log.pdf" target="_blank" rel="noopener" style="float:right">Project log</a>`]},
 
      
   { id:"two", title:"Was Redlining the Catalyst?", image:"project2.jpg",
