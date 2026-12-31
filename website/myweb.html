@@ -138,7 +138,46 @@ const projects = [
     short:`This project uses NYPD data to examine the enforcement of public drinking laws in New York City since 2010, 
               focusing on police discretion in issuing criminal versus civil summonses, racial disparities in enforcement, 
                and the geographic distribution of summonses across the city.`,
-    body:["[The problem you set out to solve.]","[What you did and the tools you used.]","[The result and what you learned.]"] },
+    body:[`Photo credits: Michael Kirby Smith for the New York Times`,
+          `The line between public and private space is particularly thin in New York City. I became interested in exploring public 
+               order charges because they criminalize or penalize practices that are often perfectly legal in private establishments,
+               effectively placing participation behind a paywall. Public alcohol consumption is a particularly stark example: it is 
+               among the most frequently issued civil summonses, yet drinking is an incredibly common practice for those who can afford 
+               to do so in bars and restaurants. Following the COVID-19 pandemic, many businesses expanded their outdoor dining spaces 
+               onto city streets, making the sight of people drinking in public even more familiar. Yet, those who chose to enjoy a drink 
+               on a stoop or in a park remained vulnerable to civil or criminal summonses. This contrast raised questions for me about 
+               how public policy and discretionary policing shape whose use of public space is tolerated and whose is penalized.`,
+          `Methods`,
+          `For this solo project, I used Python to collect NYPD civil and criminal summons data from the NYC Open Data API, filtering for
+          records issued after 2010 related to public drinking. I was also interested in exploring the relationship between the geographic 
+          distribution of summonses and public drinking complaints, so I collected corresponding 311 complaint data for the same period. 
+          To examine potential demographic patterns, I additionally downloaded census tract-level racial and poverty data from the U.S. 
+          Census Bureau.`,
+          `I used Python and Plotly to clean and analyze the datasets and create interactive visualizations showing trends in civil and 
+          criminal summonses over time, disaggregated by the race of individuals receiving summonses.`,
+          `I then imported the cleaned datasets into ArcGIS Pro to aggregate public drinking summonses and 311 complaints by census tract. 
+          I created maps visualizing the spatial distribution of summonses and complaints alongside census tract demographic characteristics. 
+          After exporting the aggregated data, I conducted Spearman correlation tests in Python to examine relationships between census tract 
+          demographics and the geographic distribution of summonses and complaints.`,
+          `Finally, I used ArcGIS StoryMaps to develop the final project, combining an introduction to the issue, historical context, 
+          interactive maps and visualizations, and a discussion of the findings.`,
+          `Results`,
+          `The findings of my analysis highlighted persistent racial disparities in the enforcement of open container violations. I found
+          disparities both in the recorded race of individuals receiving summonses and at the neighborhood level, where census tracts with 
+          larger Black and Hispanic populations and higher rates of poverty experienced greater numbers of summonses.`,
+          `The analysis also highlighted the significant impact of the 2016 Criminal Justice Reform Act (CJRA), suggesting that policy 
+          changes can create opportunities for more equitable outcomes. However, the CJRA leaves considerable room for police discretion in
+          determining when to issue a summons and which type to issue. This led me to become particularly interested in the role of police 
+          discretion in public order enforcement. How might we measure the likelihood of an individual receiving a summons after being identified 
+          or stopped by police for drinking in public? This seemed an important point of inquiry, as the decision to issue a summons, and the type of 
+          summons issued, may be where officer discretion is most consequential.`,
+          `On a personal level, this project increased my confidence in working with ArcGIS products and navigating NYPD administrative datasets. 
+          It also strengthened my interest in using spatial and quantitative analysis to investigate questions of policing, public policy, and 
+          inequality.`,
+          `Explore the Project`,
+          `https://storymaps.arcgis.com/stories/c0bf82a7e8094c2698e63d0538d44d4d`},
+
+     
   { id:"two", title:"Was Redlining the Catalyst?", image:"project2.jpg",
     short:`This project explores neighborhood demographic changes in Brooklyn, NY,  from 1980 to 2020 and their relationship 
             to historical HOLC redlining grades.`,
