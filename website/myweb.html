@@ -71,7 +71,20 @@ nav a[aria-current],.grid a h3{color:#7a3345}
 }
 
 #home h1 { visibility: hidden; }
+
+/* Home portrait and project page photos are always in color */
+img.portrait,img.hero-img{filter:none}
+
+/* Space below the home page matches the space above it (the hidden heading) */
+#home .split p:last-child{margin-bottom:0}
+#home::after{content:"Hi, I'm Erin Readling";display:block;visibility:hidden;margin-top:.75rem;
+  font:700 clamp(2.6rem,8vw,5rem)/1.15 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.02em}
      
+
+/* Photo credit line */
+.credit{font-size:.8rem}
+/* Titles on individual project pages are always blue */
+#project-detail h1{color:#52718e}
 </style>
 </head>
 <body>
@@ -100,6 +113,7 @@ nav a[aria-current],.grid a h3{color:#7a3345}
      <p>My portfolio reflects my interdisciplinary approach to research and problem-solving, bringing together quantitative analysis, 
           data visualization, and community engagement to better understand complex social issues and contribute to meaningful change.</p>
       </div>
+    </div>
   </section>
 
   <section class="page" id="projects">
@@ -125,7 +139,7 @@ nav a[aria-current],.grid a h3{color:#7a3345}
   <span>&copy; <span id="year">2026</span> Erin Readling</span>
   <span class="links">
     <a href="mailto:erin.readling@gmail.com">Email</a>
-    <a href=https://www.linkedin.com/in/erin-readling-a3b820211/" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="https://www.linkedin.com/in/erin-readling-a3b820211/" target="_blank" rel="noopener">LinkedIn</a>
     <a href="https://github.com/ereadling" target="_blank" rel="noopener">GitHub</a>
   </span>
 </div></footer>
@@ -138,7 +152,7 @@ const projects = [
     short:`This project uses NYPD data to examine the enforcement of public drinking laws in New York City since 2010, 
               focusing on police discretion in issuing criminal versus civil summonses, racial disparities in enforcement, 
                and the geographic distribution of summonses across the city.`,
-    body:[`Photo credits: Michael Kirby Smith for the New York Times`,
+    body:[`<span class="credit">Photo credits: Michael Kirby Smith for the New York Times</span>`,
           `The line between public and private space is particularly thin in New York City. I became interested in exploring public 
                order charges because they criminalize or penalize practices that are often perfectly legal in private establishments,
                effectively placing participation behind a paywall. Public alcohol consumption is a particularly stark example: it is 
@@ -174,8 +188,7 @@ const projects = [
           `On a personal level, this project increased my confidence in working with ArcGIS products and navigating NYPD administrative datasets. 
           It also strengthened my interest in using spatial and quantitative analysis to investigate questions of policing, public policy, and 
           inequality.`,
-          `Explore the Project`,
-          `https://storymaps.arcgis.com/stories/c0bf82a7e8094c2698e63d0538d44d4d`},
+          `<a class="btn" href="https://storymaps.arcgis.com/stories/c0bf82a7e8094c2698e63d0538d44d4d" target="_blank" rel="noopener">Explore the project</a>`]},
 
      
   { id:"two", title:"Was Redlining the Catalyst?", image:"project2.jpg",
@@ -198,7 +211,7 @@ function show(){
   let page = p ? "project" : hash;
   if (!["home","projects","resume","project"].includes(page) || (page === "project" && !p)) page = "home";
   if (p) document.getElementById("project-detail").innerHTML =
-    `<h1>${p.title}</h1><img class="hero-img" src="${p.image}" alt="${p.title}">` + p.body.map(t => `<p>${t}</p>`).join("");
+    `<h1>${p.title}</h1><img class="hero-img" src="${p.image}" alt="${p.title}">` + p.body.map(t => t.startsWith("<a ") ? t : `<p>${t}</p>`).join("");
   document.querySelectorAll(".page").forEach(s => s.classList.toggle("active", s.id === page));
   document.querySelectorAll("nav a").forEach(a => {
     const on = a.hash === "#" + (p ? "projects" : page);
